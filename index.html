@@ -93,16 +93,6 @@ section{padding:56px 0}
 h2{font-size:clamp(22px,3vw,28px);letter-spacing:-.025em;font-weight:600;margin:0 0 8px;line-height:1.2}
 .sub{color:var(--muted);margin:0 0 28px;max-width:600px}
 
-/* services */
-.svc{display:grid;grid-template-columns:repeat(2,1fr);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;background:var(--surface)}
-.svc div{padding:22px 24px;border-color:var(--line);border-style:solid;border-width:0}
-.svc div:nth-child(odd){border-right-width:1px}
-.svc div:nth-child(-n+2){border-bottom-width:1px}
-@media (max-width:640px){.svc{grid-template-columns:1fr}.svc div{border-right-width:0!important;border-bottom-width:1px!important}.svc div:last-child{border-bottom-width:0!important}}
-.svc .n{font:500 12px/1 "Geist Mono",monospace;color:var(--accent)}
-.svc h3{font-size:16px;font-weight:600;margin:10px 0 6px;letter-spacing:-.01em}
-.svc p{margin:0;color:var(--muted);font-size:14.5px}
-
 /* projects */
 h3.group{font:500 12.5px/1 "Geist Mono",monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:36px 0 14px;display:flex;align-items:center;gap:12px}
 h3.group::after{content:"";flex:1;height:1px;background:var(--line)}
@@ -119,12 +109,6 @@ h3.group::after{content:"";flex:1;height:1px;background:var(--line)}
 .status.live{color:var(--accent);background:var(--accent-soft);border-color:transparent}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font:400 12px/1 "Geist Mono",monospace;color:var(--muted);background:var(--surface-2);border:1px solid var(--line);border-radius:6px;padding:5px 8px}
-
-/* stack */
-.stack{display:grid;grid-template-columns:120px 1fr;gap:14px 24px;align-items:baseline}
-.stack dt{font:500 12.5px/1.8 "Geist Mono",monospace;color:var(--faint)}
-.stack dd{margin:0}
-@media (max-width:520px){.stack{grid-template-columns:1fr;gap:6px}.stack dd{margin-bottom:10px}}
 
 /* contact */
 .cta-card{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(28px,5vw,48px);box-shadow:var(--shadow);text-align:center}
@@ -145,8 +129,6 @@ try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribu
     <a class="brand" href="#">Syeda Sifat Hasnain</a>
     <nav class="nav" aria-label="Main">
       <a class="hide-sm" href="#projects">Projects</a>
-      <a class="hide-sm" href="#services">Focus</a>
-      <a class="hide-sm" href="#stack">Stack</a>
       <a href="#contact">Contact</a>
       <button class="icon-btn" id="theme" type="button" aria-label="Toggle color theme">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -159,7 +141,7 @@ try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribu
 
   <section class="hero" aria-labelledby="hero-title">
     <h1 id="hero-title">Syeda Sifat Hasnain<br><span class="soft">Senior Software Engineer</span></h1>
-    <p class="lead">6 years in backend engineering, focused on distributed systems, performance and reliability in Python and Rust. Today I work on a distributed workflow-automation platform that runs large task graphs across many worker pods.</p>
+    <p class="lead">6 years in software engineering. I build distributed backends in Python and Rust, on PostgreSQL, MongoDB, Redis and Kafka, with a focus on performance and reliability. Today I work on a workflow-automation platform that runs large task graphs across many worker pods.</p>
     <div class="actions">
       <a class="btn primary" href="#projects">View projects</a>
       <a class="btn" href="https://github.com/syedasifat" rel="me">
@@ -180,31 +162,8 @@ try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribu
   <section id="projects" aria-labelledby="projects-title">
     <h2 id="projects-title">Projects</h2>
 
-    <h3 class="group" style="margin-top:20px">Backend &amp; distributed systems</h3>
-    <div class="cards">
-      <article class="card">
-        <div class="card-top"><h4>Slow API rescue</h4><span class="status">In progress</span></div>
-        <p>A FastAPI + PostgreSQL app with common performance bugs, fixed step by step with query plans and load-test numbers.</p>
-        <div class="chips"><span class="chip">FastAPI</span><span class="chip">PostgreSQL</span><span class="chip">k6</span></div>
-      </article>
-      <article class="card">
-        <div class="card-top"><h4>Crash-safe job queue</h4><span class="status">In progress</span></div>
-        <p>Redis Streams consumer groups with reclaim of stuck messages, a dead-letter stream and a heartbeat scanner. A worker is killed mid-job, and the job still completes.</p>
-        <div class="chips"><span class="chip">Redis Streams</span><span class="chip">asyncio</span></div>
-      </article>
-      <article class="card">
-        <div class="card-top"><h4>Resilient service kit</h4><span class="status">Planned</span></div>
-        <p>Readiness gating, 503 load shedding, health-aware retries and an adaptive concurrency limit. The database stops mid-load, and the service recovers by itself.</p>
-        <div class="chips"><span class="chip">FastAPI</span><span class="chip">Redis</span><span class="chip">PostgreSQL</span></div>
-      </article>
-      <article class="card">
-        <div class="card-top"><h4>Kafka consumer-lag toolkit</h4><span class="status">Planned</span></div>
-        <p>A lag exporter, a Grafana panel and a guide to the usual causes of consumer lag, with the fix for each.</p>
-        <div class="chips"><span class="chip">Kafka</span><span class="chip">Grafana</span></div>
-      </article>
-    </div>
 
-    <h3 class="group">Data &amp; backend</h3>
+    <h3 class="group" style="margin-top:20px">Data &amp; backend</h3>
     <div class="cards">
       <a class="card link" href="https://github.com/syedasifat/azure-cosmos-db">
         <div class="card-top"><h4>Cosmos DB bulk data generation</h4><span class="year">2022</span></div>
@@ -238,33 +197,14 @@ try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribu
     </div>
   </section>
 
-  <section id="services" aria-labelledby="services-title">
-    <h2 id="services-title">Focus areas</h2>
-    <div class="svc" style="margin-top:20px">
-      <div><span class="n">01</span><h3>API &amp; query performance</h3><p>Profiling endpoints, reading query plans, and fixing N+1 queries, missing indexes and blocking calls.</p></div>
-      <div><span class="n">02</span><h3>Reliable event processing</h3><p>Redis Streams, Kafka and worker pools that do not lose or duplicate work after a crash, with retries, dead-letter queues and alerts.</p></div>
-      <div><span class="n">03</span><h3>Resilience under failure</h3><p>Health checks, load shedding and safe retries, so a service recovers by itself when a database or cache restarts.</p></div>
-      <div><span class="n">04</span><h3>Load testing &amp; capacity</h3><p>Load and chaos tests, then sizing of workers, connections and pods from the measured results.</p></div>
-    </div>
-  </section>
 
 
-  <section id="stack" aria-labelledby="stack-title">
-    <h2 id="stack-title">Stack</h2>
-    <dl class="stack" style="margin-top:24px">
-      <dt>Languages</dt><dd class="chips"><span class="chip">Python</span><span class="chip">asyncio</span><span class="chip">FastAPI</span><span class="chip">SQLAlchemy</span><span class="chip">Rust</span></dd>
-      <dt>Data</dt><dd class="chips"><span class="chip">PostgreSQL</span><span class="chip">MongoDB</span><span class="chip">Redis</span></dd>
-      <dt>Messaging</dt><dd class="chips"><span class="chip">Redis Streams</span><span class="chip">Kafka</span><span class="chip">gRPC</span></dd>
-      <dt>Infra</dt><dd class="chips"><span class="chip">Docker</span><span class="chip">Kubernetes (EKS)</span><span class="chip">CI/CD</span></dd>
-      <dt>Practice</dt><dd class="chips"><span class="chip">Profiling</span><span class="chip">Load testing</span><span class="chip">Chaos testing</span><span class="chip">Observability</span><span class="chip">Root-cause analysis</span></dd>
-    </dl>
-  </section>
 
 
   <section id="contact" aria-labelledby="contact-title">
     <div class="cta-card">
       <h2 id="contact-title">Get in touch</h2>
-      <p>Questions about one of the projects, or about backend performance and reliability? Reach me on LinkedIn.</p>
+      <p>The best way to reach me is LinkedIn.</p>
       <div class="actions">
         <a class="btn primary" href="https://www.linkedin.com/in/syeda-sifat-hasnain-5037ba193">LinkedIn</a>
         <a class="btn" href="https://github.com/syedasifat">View GitHub</a>
