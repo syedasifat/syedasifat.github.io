@@ -190,6 +190,11 @@ try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribu
         <p>An order service that publishes events while its processes are killed on purpose. A transactional outbox takes lost and phantom events to 0, dedup by event id takes duplicate effects from 920 to 0, and a claim check cuts the peak outbox size from 85.9 MB to 5.2 MB.</p>
         <div class="chips"><span class="chip">PostgreSQL</span><span class="chip">Redis Streams</span><span class="chip">MinIO</span><span class="chip">Python</span></div>
       </a>
+      <a class="card link" href="https://github.com/syedasifat/kafka-lag-toolkit">
+        <div class="card-top"><h4>Kafka lag toolkit</h4><span class="year">2026</span></div>
+        <p>A consumer-lag tool with a Prometheus exporter, and five Kafka consumer fixes measured on a local KRaft broker. Key lanes cut peak lag from 16.0 s to 0.9 s, a poll loop that never blocks takes rebalances from 9 to 0, and commit after processing takes lost messages after a crash from 571 to 0.</p>
+        <div class="chips"><span class="chip">Kafka</span><span class="chip">Python</span><span class="chip">Prometheus</span><span class="chip">Docker</span></div>
+      </a>
     </div>
 
     <h3 class="group">Data &amp; backend</h3>
