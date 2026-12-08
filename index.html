@@ -195,6 +195,11 @@ try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribu
         <p>A consumer-lag tool with a Prometheus exporter, and five Kafka consumer fixes measured on a local KRaft broker. Key lanes cut peak lag from 16.0 s to 0.9 s, a poll loop that never blocks takes rebalances from 9 to 0, and commit after processing takes lost messages after a crash from 571 to 0.</p>
         <div class="chips"><span class="chip">Kafka</span><span class="chip">Python</span><span class="chip">Prometheus</span><span class="chip">Docker</span></div>
       </a>
+      <a class="card link" href="https://github.com/syedasifat/trace-the-slowdown">
+        <div class="card-top"><h4>Trace the slowdown</h4><span class="year">2026</span></div>
+        <p>An API and a Redis Streams worker with OpenTelemetry traces, Prometheus metrics and a Grafana dashboard. A diagnose step reads the metrics and traces and names the cause of a slowdown: slow database, backlog or retries. It named all three injected causes; full tracing costs 1.6 ms of CPU per job.</p>
+        <div class="chips"><span class="chip">OpenTelemetry</span><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">Redis Streams</span></div>
+      </a>
     </div>
 
     <h3 class="group">Data &amp; backend</h3>
