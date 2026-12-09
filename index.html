@@ -200,6 +200,11 @@ try{var t=localStorage.getItem("theme");if(t)document.documentElement.setAttribu
         <p>An API and a Redis Streams worker with OpenTelemetry traces, Prometheus metrics and a Grafana dashboard. A diagnose step reads the metrics and traces and names the cause of a slowdown: slow database, backlog or retries. It named all three injected causes; full tracing costs 1.6 ms of CPU per job.</p>
         <div class="chips"><span class="chip">OpenTelemetry</span><span class="chip">Prometheus</span><span class="chip">Grafana</span><span class="chip">Redis Streams</span></div>
       </a>
+      <a class="card link" href="https://github.com/syedasifat/doc-extraction-eval">
+        <div class="card-top"><h4>Document extraction eval</h4><span class="year">2026</span></div>
+        <p>Measures field extraction on synthetic specimen ID cards and bills: an OCR baseline against two local LLMs, with validation, a manual-review rule, a regression gate and a crash-safe job queue. On 40 test documents the baseline reached 95.4 % field accuracy and its review rule caught 10 of 10 errors; the local models were 16× to 25× slower at the median.</p>
+        <div class="chips"><span class="chip">Python</span><span class="chip">Tesseract</span><span class="chip">Ollama</span><span class="chip">PostgreSQL</span></div>
+      </a>
     </div>
 
     <h3 class="group">Data &amp; backend</h3>
